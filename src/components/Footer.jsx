@@ -2,7 +2,7 @@ import React from 'react';
 import { BRAND_RED } from '../theme';
 import DoodleCrewFooter from './ui/doodle-crew-footer';
 
-export default function Footer({ onViewSection, onViewSpeakers, onViewContact }) {
+export default function Footer({ onViewSection, onViewSpeakers, onViewProgram, onViewContact }) {
   const currentYear = new Date().getFullYear();
 
   const crew = [
@@ -19,7 +19,7 @@ export default function Footer({ onViewSection, onViewSpeakers, onViewContact })
       links: [
         { label: 'About', onClick: () => onViewSection?.('about') },
         { label: 'Speakers', onClick: onViewSpeakers },
-        { label: 'Program', onClick: () => onViewSection?.('program') },
+        { label: 'Program', onClick: onViewProgram ?? (() => onViewSection?.('program')) },
         { label: 'Contact', onClick: onViewContact },
       ],
     },

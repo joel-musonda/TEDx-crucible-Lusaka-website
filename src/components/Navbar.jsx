@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_LINKS = ['SPEAKERS', 'PROGRAM', 'CONTACT'];
 
-export default function Navbar({ onViewSpeakers, onViewContact, onLogoClick }) {
+export default function Navbar({ onViewSpeakers, onViewProgram, onViewContact, onLogoClick }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleLinkClick = (event, link) => {
@@ -12,6 +12,12 @@ export default function Navbar({ onViewSpeakers, onViewContact, onLogoClick }) {
     if (link === 'SPEAKERS') {
       event.preventDefault();
       onViewSpeakers?.();
+      return;
+    }
+
+    if (link === 'PROGRAM') {
+      event.preventDefault();
+      onViewProgram?.();
       return;
     }
 

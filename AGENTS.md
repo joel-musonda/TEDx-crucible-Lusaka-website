@@ -16,7 +16,10 @@ Vite + React 19 + Tailwind CSS v4 single-page site for TEDxCrucibleLusaka.
   `BRAND_RED` / `BRAND_RED_HOVER` from `src/theme.js` for inline styles and
   canvas/animation props. Do not introduce other red hex values.
 - Page views are switched in `src/App.jsx` via `activeView`
-  (`home`, `speakers`, `contact`, `apply`); there is no router.
+  (`home`, `speakers`, `program`, `contact`, `apply`); there is no router.
+- `ProgramPage.jsx` holds the run of show in its `SCHEDULE` array (start, end,
+  title, type). Edit that array to change the day's programme; the homepage
+  `#program` section is the three-step process and links to the page.
 - Components live in `src/components`; reusable canvas/UI widgets in
   `src/components/ui`.
 - The homepage is editorial and split (`Hero.jsx`, `MainContent.jsx`). Keep

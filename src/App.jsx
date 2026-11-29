@@ -7,9 +7,10 @@ import HomeAmbient from './components/HomeAmbient';
 import SpeakerForm from './components/SpeakerForm';
 import SpeakersPage from './components/SpeakersPage';
 import ContactPage from './components/ContactPage';
+import ProgramPage from './components/ProgramPage';
 
 function App() {
-  // 'home' | 'speakers' | 'contact' | 'apply'
+  // 'home' | 'speakers' | 'program' | 'contact' | 'apply'
   const [activeView, setActiveView] = useState('home');
 
   const scrollToSection = (sectionId) => {
@@ -36,6 +37,11 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenProgram = () => {
+    setActiveView('program');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOpenSection = (sectionId) => {
     setActiveView('home');
     scrollToSection(sectionId);
@@ -57,6 +63,7 @@ function App() {
     <div className="bg-black min-h-screen text-white">
       <Navbar
         onViewSpeakers={handleOpenSpeakers}
+        onViewProgram={handleOpenProgram}
         onViewContact={handleOpenContact}
         onLogoClick={handleGoHome}
       />
@@ -64,6 +71,10 @@ function App() {
       {activeView === 'apply' && <SpeakerForm />}
 
       {activeView === 'speakers' && <SpeakersPage />}
+
+      {activeView === 'program' && (
+        <ProgramPage onViewSpeakers={handleOpenSpeakers} onViewContact={handleOpenContact} />
+      )}
 
       {activeView === 'contact' && <ContactPage />}
 
@@ -75,13 +86,14 @@ function App() {
             onViewSpeakers={handleOpenSpeakers}
             onViewContact={handleOpenContact}
           />
-          <MainContent onApplyClick={handleOpenApply} />
+          <MainContent onApplyClick={handleOpenApply} onViewProgram={handleOpenProgram} />
         </>
       )}
 
       <Footer
         onViewSection={handleOpenSection}
         onViewSpeakers={handleOpenSpeakers}
+        onViewProgram={handleOpenProgram}
         onViewContact={handleOpenContact}
       />
     </div>

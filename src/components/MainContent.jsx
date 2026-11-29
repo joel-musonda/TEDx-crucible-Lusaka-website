@@ -41,7 +41,7 @@ function ArrowIcon() {
   );
 }
 
-export default function MainContent({ onApplyClick }) {
+export default function MainContent({ onApplyClick, onViewProgram }) {
   const reduceMotion = useReducedMotion();
   const reveal = reduceMotion
     ? {}
@@ -154,6 +154,15 @@ export default function MainContent({ onApplyClick }) {
               Every talk goes through the same three stages. Each one is designed to make the
               final idea tighter.
             </p>
+
+            <button
+              type="button"
+              onClick={onViewProgram}
+              className="group mt-6 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:text-ted-red"
+            >
+              See the run of show
+              <ArrowIcon />
+            </button>
           </div>
 
           <ol className="border-t border-white/10 lg:col-span-7">
