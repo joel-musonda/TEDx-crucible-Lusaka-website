@@ -36,4 +36,4 @@ Vite + React 19 + Tailwind CSS v4 single-page site for TEDxCrucibleLusaka.
   `src/index.css` condense it below 660px viewport height, and `ScrollCue`
   (`.hero-scroll-cue`) only appears when there is room.
 - Keep event dates consistent across `Hero.jsx`, `MainContent.jsx`, and
-  `SpeakerForm.jsx` (applications close 10 October 2026; event 15 December 2026).
+  `SpeakerForm.jsx` (applications close 10 October 2026; event 12 December 2026).

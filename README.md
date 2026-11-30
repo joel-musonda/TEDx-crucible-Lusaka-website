@@ -23,7 +23,7 @@ https://tedxcruciblelusaka.netlify.app/
 The site is the digital home of TEDx Crucible Lusaka, an independently organised TEDx event at Crucible Lusaka in Lusaka, Zambia.
 
 - **Theme:** Rethinking Tomorrow
-- **Event date:** 15 December 2026
+- **Event date:** 12 December 2026
 - **Venue:** Crucible Lusaka, Lusaka, Zambia
 
 The experience is a single-page React app with four views:

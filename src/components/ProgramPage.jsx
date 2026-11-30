@@ -101,7 +101,7 @@ export default function ProgramPage({ onViewSpeakers, onViewContact }) {
         }
         meta={
           <>
-            <span>15 December 2026</span>
+            <span>12 December 2026</span>
             <span>13:30 – 16:00</span>
             <span>Crucible Lusaka</span>
           </>

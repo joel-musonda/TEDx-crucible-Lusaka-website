@@ -127,7 +127,7 @@ export default function SpeakersPage({ speakers = DEFAULT_SPEAKERS }) {
           meta={
             <>
               <span>{String(speakers.length).padStart(2, '0')} speakers</span>
-              <span>15 December 2026</span>
+              <span>12 December 2026</span>
               <span>Crucible Lusaka</span>
             </>
           }

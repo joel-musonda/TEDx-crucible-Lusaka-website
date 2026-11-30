@@ -123,7 +123,7 @@ const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
         meta={
           <>
             <span>Applications close 10 October 2026</span>
-            <span>Event 15 December 2026</span>
+            <span>Event 12 December 2026</span>
             <span>Four short steps</span>
           </>
         }
@@ -355,7 +355,7 @@ const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
                         onChange={handleChange}
                         className="accent-ted-red w-4 h-4"
                       />
-                      <span className="text-xs text-zinc-300">I am available for the main event (December 5, 2026).</span>
+                      <span className="text-xs text-zinc-300">I am available for the main event (December 12, 2026).</span>
                     </label>
                   </div>
 

@@ -209,7 +209,7 @@ export default function MainContent({ onApplyClick, onViewProgram }) {
                 <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
                   Event date
                 </dt>
-                <dd className="mt-1.5 text-base font-bold text-white">15 December 2026</dd>
+                <dd className="mt-1.5 text-base font-bold text-white">12 December 2026</dd>
               </div>
             </dl>
 

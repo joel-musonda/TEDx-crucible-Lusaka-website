@@ -6,7 +6,7 @@ import useMediaQuery from '../hooks/useMediaQuery';
 import { BRAND_RED, PARTICLE_BLUE } from '../theme';
 
 const EVENT_DETAILS = [
-  { label: 'Date', value: '15 December 2026' },
+  { label: 'Date', value: '12 December 2026' },
   { label: 'Venue', value: 'Crucible Lusaka' },
   { label: 'City', value: 'Lusaka, Zambia' },
 ];

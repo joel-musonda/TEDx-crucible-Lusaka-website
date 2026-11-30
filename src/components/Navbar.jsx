@@ -128,7 +128,7 @@ export default function Navbar({ onViewSpeakers, onViewProgram, onViewContact, o
                 Meet speakers
               </button>
               <p className="pt-6 text-[11px] uppercase tracking-[0.18em] text-white/40">
-                15 December 2026 · Crucible Lusaka
+                12 December 2026 · Crucible Lusaka
               </p>
             </nav>
           </motion.div>
