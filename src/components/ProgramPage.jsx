@@ -3,30 +3,30 @@ import { motion, useReducedMotion } from 'framer-motion';
 import PageHero from './PageHero';
 
 const SCHEDULE = [
-  { start: '13:30', end: '14:00', title: 'Arrival and registrations', type: 'Registration' },
-  { start: '14:00', end: '14:10', title: 'Opening remarks', type: 'Welcome' },
-  { start: '14:10', end: '14:20', title: 'Speaker 1', type: 'Talk' },
-  { start: '14:20', end: '14:30', title: 'Speaker 2', type: 'Talk' },
-  { start: '14:30', end: '14:40', title: 'Speaker 3', type: 'Talk' },
-  { start: '14:40', end: '14:50', title: 'Speaker 4', type: 'Talk' },
-  { start: '14:50', end: '15:00', title: 'Crucible Choir', type: 'Performance' },
-  { start: '15:00', end: '15:10', title: 'Speaker 5', type: 'Talk' },
-  { start: '15:10', end: '15:20', title: 'Break', type: 'Break' },
-  { start: '15:20', end: '15:30', title: 'Speaker 6', type: 'Talk' },
-  { start: '15:30', end: '15:40', title: 'Speaker 7', type: 'Talk' },
-  { start: '15:40', end: '15:50', title: 'Speaker 8', type: 'Talk' },
-  { start: '15:50', end: '16:00', title: 'Speaker 9', type: 'Talk' },
+  { start: '14:30', end: '15:00', title: 'Arrival and registrations', type: 'Registration' },
+  { start: '15:00', end: '15:10', title: 'Opening remarks', type: 'Welcome' },
+  { start: '15:10', end: '15:20', title: 'Speaker 1', type: 'Talk' },
+  { start: '15:20', end: '15:30', title: 'Speaker 2', type: 'Talk' },
+  { start: '15:30', end: '15:40', title: 'Speaker 3', type: 'Talk' },
+  { start: '15:40', end: '15:50', title: 'Speaker 4', type: 'Talk' },
+  { start: '15:50', end: '16:00', title: 'Crucible Choir', type: 'Performance' },
+  { start: '16:00', end: '16:10', title: 'Speaker 5', type: 'Talk' },
+  { start: '16:10', end: '16:20', title: 'Break', type: 'Break' },
+  { start: '16:20', end: '16:30', title: 'Speaker 6', type: 'Talk' },
+  { start: '16:30', end: '16:40', title: 'Speaker 7', type: 'Talk' },
+  { start: '16:40', end: '16:50', title: 'Speaker 8', type: 'Talk' },
+  { start: '16:50', end: '17:00', title: 'Speaker 9', type: 'Talk' },
 ];
 
 const PRACTICAL = [
   {
     term: 'Doors',
-    detail: 'Registration opens at 13:30, half an hour before the opening remarks.',
+    detail: 'Registration opens at 14:30, half an hour before the opening remarks.',
   },
   {
     term: 'Format',
     detail:
-      'Each talk runs ten minutes. The Crucible Choir performs at 14:50, with a break at 15:10.',
+      'Each talk runs ten minutes. The Crucible Choir performs at 15:50, with a break at 16:10.',
   },
   {
     term: 'Venue',
@@ -79,7 +79,7 @@ export default function ProgramPage({ onViewSpeakers, onViewContact }) {
             The day, from <span className="text-ted-red">doors to curtain.</span>
           </>
         }
-        description="Doors at 13:30. Opening remarks at 14:00. The last talk ends at 16:00."
+        description="Doors at 14:30. Opening remarks at 15:00. The last talk ends at 17:00."
         actions={
           <>
             <button
@@ -102,7 +102,7 @@ export default function ProgramPage({ onViewSpeakers, onViewContact }) {
         meta={
           <>
             <span>12 December 2026</span>
-            <span>13:30 – 16:00</span>
+            <span>14:30 – 17:00</span>
             <span>Crucible Lusaka</span>
           </>
         }

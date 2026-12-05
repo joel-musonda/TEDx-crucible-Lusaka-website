@@ -2,7 +2,6 @@ import React from 'react';
 import BlueSmoke from './BlueSmoke';
 import PageHero from './PageHero';
 import alinaswePhoto from '../assets/speakers/alinaswe-chifupa.webp';
-import christinePhoto from '../assets/speakers/christine-chinyemba.webp';
 import fredrickPhoto from '../assets/speakers/fredrick-mukuka.webp';
 import hassanPhoto from '../assets/speakers/hassan-badat.webp';
 import kondwaniPhoto from '../assets/speakers/kondwani-sampa.webp';
@@ -10,11 +9,10 @@ import micahPhoto from '../assets/speakers/micah-mulundu.webp';
 import mulengaPhoto from '../assets/speakers/mulenga-chongo.webp';
 import rodgersPhoto from '../assets/speakers/rodgers-fyabipa.webp';
 import vaughnPhoto from '../assets/speakers/vaughn-lewis.webp';
-import eliasPhoto from '../assets/speakers/elias-mwape.webp';
 
 const STUDENT_PORTRAITS = [
   { name: 'Alinaswe Chifupa', photo: alinaswePhoto },
-  { name: 'Christine Chinyemba', photo: christinePhoto },
+  { name: 'Mapalo Bwanga' },
   { name: 'Fredrick Mukuka', photo: fredrickPhoto },
   { name: 'Hassan Badat', photo: hassanPhoto },
   { name: 'Kondwani Sampa', photo: kondwaniPhoto },
@@ -32,15 +30,6 @@ const TEACHERS = [
     bio: '',
     isGuest: false,
     photo: '',
-  },
-  {
-    id: 'teacher-elias-mwape',
-    name: 'Dr Elias Mwape, PhD',
-    role: 'Teacher',
-    talkTitle: '',
-    bio: '',
-    isGuest: false,
-    photo: eliasPhoto,
   },
 ];
 
@@ -119,11 +108,11 @@ export default function SpeakersPage({ speakers = DEFAULT_SPEAKERS }) {
           eyebrow="Speakers"
           title={
             <>
-              Ideas Worth Spreading From{' '}
-              <span className="text-ted-red">Crucible Lusaka.</span>
+              Meet the Speakers Taking the Stage{' '}
+              <span className="text-ted-red">in 2026.</span>
             </>
           }
-          description="Meet the guest speaker, teachers, and student speakers taking the stage this year."
+          description="These are the guest speaker, teachers, and student speakers who will speak at TEDxCrucibleLusaka 2026."
           meta={
             <>
               <span>{String(speakers.length).padStart(2, '0')} speakers</span>
@@ -135,7 +124,9 @@ export default function SpeakersPage({ speakers = DEFAULT_SPEAKERS }) {
 
         <section className="mx-auto max-w-7xl px-6 pb-20 pt-16 md:px-12 md:pt-24 lg:px-16">
           <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-5">
-            <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Speakers</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">
+              Meet the 2026 speakers
+            </h2>
             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">
               Class of 2026
             </span>
