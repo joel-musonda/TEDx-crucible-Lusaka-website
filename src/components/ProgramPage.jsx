@@ -34,13 +34,29 @@ const PRACTICAL = [
   },
 ];
 
-const TYPE_TONE = {
-  Performance: 'text-ted-red',
-  Break: 'text-white/60',
+const DAY_FACTS = [
+  { label: 'Date', value: 'Sat 12 Dec' },
+  { label: 'Doors open', value: '14:30' },
+  { label: 'Talks', value: `${SCHEDULE.filter((slot) => slot.type === 'Talk').length} talks` },
+  { label: 'Curtain', value: '17:00' },
+];
+
+const TYPE_STYLES = {
+  Talk: 'border-ted-red/40 bg-ted-red/10 text-ted-red',
+  Performance: 'border-ted-red bg-ted-red text-white',
+  Break: 'border-white/15 bg-white/5 text-white/50',
 };
 
-function typeTone(type) {
-  return TYPE_TONE[type] ?? 'text-white/50';
+function TypeBadge({ type }) {
+  const tone = TYPE_STYLES[type] ?? 'border-white/20 bg-white/5 text-white/60';
+
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${tone}`}
+    >
+      {type}
+    </span>
+  );
 }
 
 function ArrowIcon() {
@@ -73,13 +89,13 @@ export default function ProgramPage({ onViewSpeakers, onViewContact }) {
   return (
     <div className="min-h-screen bg-black text-white selection:bg-ted-red selection:text-white">
       <PageHero
-        eyebrow="Programme"
+        eyebrow="Programme of the day"
         title={
           <>
-            The day, from <span className="text-ted-red">doors to curtain.</span>
+            The full day, <span className="text-ted-red">hour by hour.</span>
           </>
         }
-        description="Doors at 14:30. Opening remarks at 15:00. The last talk ends at 17:00."
+        description="Doors at 14:30. Opening remarks at 15:00. The last talk ends at 17:00. Everything on the day, in order, so you can plan your afternoon."
         actions={
           <>
             <button
@@ -113,46 +129,55 @@ export default function ProgramPage({ onViewSpeakers, onViewContact }) {
         aria-labelledby="run-of-show"
         className="mx-auto max-w-7xl px-6 pb-20 pt-16 md:px-12 md:pt-24 lg:px-16"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-white/10 pb-5">
-          <h2 id="run-of-show" className="text-2xl font-extrabold tracking-tight md:text-3xl">
-            Run of show
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-white/10 pb-6">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-ted-red">
+              Run of show
+            </p>
+            <h2
+              id="run-of-show"
+              className="mt-3 text-3xl font-black tracking-tight md:text-4xl"
+            >
+              Programme of the day
+            </h2>
+          </div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">
-            Times in CAT
+            Saturday 12 December 2026 · Times in CAT
           </p>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="hidden grid-cols-[130px_minmax(0,1fr)_auto] gap-8 border-b border-white/10 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:grid"
-        >
-          <span>Time</span>
-          <span>Programme</span>
-          <span>Type</span>
+        <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-4">
+          {DAY_FACTS.map((fact) => (
+            <div key={fact.label} className="bg-black px-5 py-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                {fact.label}
+              </p>
+              <p className="mt-1 text-lg font-bold tabular-nums text-white">{fact.value}</p>
+            </div>
+          ))}
         </div>
 
-        <ol>
+        <ol className="mt-4 space-y-2">
           {SCHEDULE.map((slot) => (
             <li
               key={`${slot.start}-${slot.title}`}
-              className="grid gap-1.5 border-b border-white/10 py-5 sm:grid-cols-[130px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8 md:py-6"
+              className="group relative overflow-hidden rounded-xl border border-white/10 bg-zinc-950/60 transition-colors hover:border-white/25 hover:bg-zinc-900/60"
             >
-              <div className="flex items-baseline justify-between gap-4 sm:block">
-                <span className="font-mono text-xs tabular-nums text-white/55 md:text-sm">
-                  {slot.start}–{slot.end}
-                </span>
-                <span
-                  className={`text-[10px] font-semibold uppercase tracking-[0.18em] sm:hidden ${typeTone(slot.type)}`}
-                >
-                  {slot.type}
-                </span>
+              <div className="flex items-center gap-4 px-4 py-4 sm:gap-6 sm:px-6">
+                <div className="w-[92px] shrink-0 sm:w-[120px]">
+                  <p className="font-mono text-sm tabular-nums text-white">{slot.start}</p>
+                  <p className="font-mono text-[11px] tabular-nums text-white/40">{slot.end}</p>
+                </div>
+                <span aria-hidden="true" className="h-9 w-px bg-white/10" />
+                <p className="min-w-0 flex-1 text-sm font-semibold text-white sm:text-base">
+                  {slot.title}
+                </p>
+                <TypeBadge type={slot.type} />
               </div>
-              <p className="text-base font-semibold text-white md:text-lg">{slot.title}</p>
               <span
-                className={`hidden text-[10px] font-semibold uppercase tracking-[0.18em] sm:block ${typeTone(slot.type)}`}
-              >
-                {slot.type}
-              </span>
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-ted-red transition-transform duration-300 group-hover:scale-y-100"
+              />
             </li>
           ))}
         </ol>
